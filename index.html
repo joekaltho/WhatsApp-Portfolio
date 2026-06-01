@@ -3,267 +3,1310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Joseph Kaltho | Full-Stack Developer & Digital Solutions Architect</title>
-    <meta name="description" content="Joseph Kaltho builds modern websites, web applications, and custom digital solutions that help businesses grow, automate workflows, and deliver exceptional user experiences.">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/code.png">
-    
-    <!-- Font Awesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts: Inter + Fira Code -->
+    <meta name="description" content="Web solutions and automation systems for small businesses in the US and Canada. Fast delivery, mobile-optimized, business-focused.">
+    <meta name="theme-color" content="#0f172a">
+    <title>Joe Kaltho — Web Solutions</title>
+    <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Open Graph / Social -->
-    <meta property="og:title" content="Joseph Kaltho | Full-Stack Developer">
-    <meta property="og:description" content="Modern websites, web apps, and business solutions. Let's build something great together.">
-    <meta property="og:image" content="https://ui-avatars.com/api/?background=2563eb&color=fff&bold=true&size=600&name=Joe+Kaltho">
-    <meta property="og:type" content="website">
-    
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-dark: #0f172a;
+            --color-dark-secondary: #1e293b;
+            --color-slate: #475569;
+            --color-slate-light: #64748b;
+            --color-white: #ffffff;
+            --color-accent: #2563eb;
+            --color-accent-hover: #1d4ed8;
+            --color-border: #e2e8f0;
+            --color-bg-light: #f8fafc;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+            --spacing-3xl: 6rem;
+
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--color-slate);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Sora', sans-serif;
+            color: var(--color-dark);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            font-weight: 800;
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            line-height: 1.3;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .section {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: var(--spacing-2xl) 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) var(--spacing-lg);
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            font-family: 'Sora', sans-serif;
+            transition: color 0.3s;
+        }
+        .logo:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-xl);
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--color-slate);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--color-accent);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn {
+            padding: 0.6rem 1.4rem;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-xs);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-accent);
+            border: 1.5px solid var(--color-accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--color-dark);
+            padding: 0;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+        .mobile-menu-btn:hover {
+            color: var(--color-accent);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                transition: 0.3s ease;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                gap: var(--spacing-lg);
+                z-index: 999;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .nav-container {
+                padding: var(--spacing-sm) var(--spacing-md);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding-top: calc(80px + var(--spacing-3xl));
+            padding-bottom: var(--spacing-3xl);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.01) 0%, rgba(37, 99, 235, 0.02) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.04), transparent);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-3xl);
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-dark);
+        }
+
+        .hero-text > p {
+            font-size: 1.05rem;
+            color: var(--color-slate-light);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-2xl);
+            flex-wrap: wrap;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-2xl);
+        }
+
+        .feature {
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--color-border);
+            opacity: 0;
+        }
+
+        .feature:last-child {
+            border-bottom: none;
+        }
+
+        .feature-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+            display: block;
+        }
+
+        .feature-text {
+            color: var(--color-slate);
+            font-weight: 500;
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 300px;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+        }
+
+        .device-mockup {
+            background: #2d2d2d;
+            border-radius: 20px;
+            padding: 15px 15px 0 15px;
+            box-shadow: 0 25px 40px -12px black;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            transition: transform 0.3s;
+        }
+        .device-mockup:hover {
+            transform: translateY(-5px);
+        }
+
+        .device-screen {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            position: relative;
+        }
+
+        .device-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .device-mockup::after {
+            content: "";
+            display: block;
+            height: 8px;
+            width: 50px;
+            background: #444;
+            border-radius: 10px;
+            margin: 12px auto 0;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            .hero-visual {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding-top: calc(80px + var(--spacing-2xl));
+            }
+            .hero-cta {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+            .hero-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: var(--color-dark);
+            color: var(--color-white);
+        }
+
+        .trust-section h2 {
+            color: var(--color-white);
+            margin-bottom: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .trust-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .trust-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--color-accent), transparent);
+            opacity: 0;
+        }
+
+        .trust-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .trust-card:hover::before {
+            opacity: 1;
+        }
+
+        .trust-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .trust-card h3 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.15rem;
+        }
+
+        .trust-card p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+        }
+
+        /* Services Section */
+        .services-section {
+            background: var(--color-bg-light);
+        }
+
+        .services-section h2 {
+            margin-bottom: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--color-accent);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .service-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-md);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .service-card h3 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .service-card p {
+            flex-grow: 1;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-slate-light);
+        }
+
+        .service-link {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            transition: gap 0.3s ease;
+        }
+
+        .service-link:hover {
+            gap: var(--spacing-sm);
+        }
+
+        /* Projects Section */
+        .projects-section h2 {
+            margin-bottom: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--color-accent);
+            box-shadow: 0 12px 24px rgba(37, 99, 235, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .project-image {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(37, 99, 235, 0.02) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .project-icon {
+            font-size: 3rem;
+            color: var(--color-accent);
+            opacity: 0.6;
+            transition: transform 0.3s;
+        }
+        .project-card:hover .project-icon {
+            transform: scale(1.1);
+            opacity: 0.9;
+        }
+
+        .project-content {
+            padding: var(--spacing-xl);
+        }
+
+        .project-badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--color-accent);
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .project-card h3 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .project-description {
+            color: var(--color-slate-light);
+            font-size: 0.95rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .project-challenge {
+            background: var(--color-bg-light);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+            border-left: 2px solid var(--color-accent);
+        }
+
+        .project-challenge-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: block;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .project-challenge-text {
+            font-size: 0.9rem;
+            color: var(--color-slate);
+        }
+
+        .project-tech {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .tech-tag {
+            background: rgba(37, 99, 235, 0.05);
+            color: var(--color-accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+        }
+
+        /* Process Section */
+        .process-section {
+            background: var(--color-dark);
+            color: white;
+        }
+
+        .process-section h2 {
+            color: white;
+            margin-bottom: var(--spacing-3xl);
+            text-align: center;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            position: relative;
+        }
+
+        .timeline-item {
+            position: relative;
+            opacity: 0;
+        }
+
+        .timeline-number {
+            width: 48px;
+            height: 48px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: var(--spacing-lg);
+            font-family: 'Sora', sans-serif;
+            transition: transform 0.3s;
+        }
+        .timeline-item:hover .timeline-number {
+            transform: scale(1.1);
+        }
+
+        .timeline-item h3 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+            font-size: 1.05rem;
+        }
+
+        .timeline-item p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* About Section - Cleaned */
+        .about-section h2 {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 2;
+            opacity: 0;
+        }
+
+        .about-text p {
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-slate-light);
+        }
+
+        .highlight {
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .about-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+        }
+
+        .about-image {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.15);
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .about-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 1024px) {
+            .about-content {
+                flex-direction: column;
+            }
+            .about-image {
+                max-width: 280px;
+                margin-top: 2rem;
+            }
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--color-bg-light);
+        }
+
+        .faq-section h2 {
+            margin-bottom: var(--spacing-2xl);
+            text-align: center;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        .faq-item.active {
+            border-color: var(--color-accent);
+            box-shadow: 0 8px 16px rgba(37, 99, 235, 0.08);
+        }
+
+        .faq-header {
+            padding: var(--spacing-lg);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .faq-item.active .faq-header {
+            background: var(--color-bg-light);
+        }
+
+        .faq-header:hover {
+            background: rgba(37, 99, 235, 0.02);
+        }
+
+        .faq-title {
+            font-weight: 600;
+            color: var(--color-dark);
+            font-family: 'Sora', sans-serif;
+        }
+
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-accent);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-body {
+            max-height: 400px;
+        }
+
+        .faq-content {
+            padding: 0 var(--spacing-lg) var(--spacing-lg);
+            color: var(--color-slate-light);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--color-dark);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-3xl) var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-3xl);
+            opacity: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.05), transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: var(--spacing-2xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--color-accent);
+        }
+
+        .btn-white:hover {
+            background: var(--color-white);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: rgba(255, 255, 255, 0.6);
+            padding: var(--spacing-2xl) 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: var(--spacing-lg);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 var(--spacing-md);
+            }
+            .cta-buttons {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-accent);
+            border-radius: 4px;
+        }
+
+        /* Skeleton loading animation */
+        .skeleton {
+            background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+            background-size: 200% 100%;
+            animation: 1.5s shine linear infinite;
+        }
+        @keyframes shine {
+            to {
+                background-position-x: -200%;
+            }
+        }
+        .skeleton-image {
+            width: 100%;
+            height: 100%;
+            background-color: #e2e8f0;
+        }
+        .device-screen .skeleton, .about-visual .skeleton {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+        .img-loaded {
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+        .img-placeholder {
+            opacity: 0;
+        }
+    </style>
 </head>
 <body>
-
-    <!-- Progress bar -->
-    <div class="progress-bar" id="progressBar"></div>
-
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#home" class="logo">
-                <span class="logo-text">JOE</span>
-                <span class="logo-subtext">.KALTHO</span>
-            </a>
-            <button class="menu-toggle" id="menuToggle" aria-label="Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Joe Kaltho</a>
+            <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+            <ul class="nav-links">
                 <li><a href="#services" class="nav-link">Services</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-                <li><a href="https://github.com/joekaltho" target="_blank" class="social-nav" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-                <li><a href="https://linkedin.com/in/joseph-james-kaltho-b3aa1436b" target="_blank" class="social-nav" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+                <li><a href="#work" class="nav-link">Work</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#faq" class="nav-link">FAQ</a></li>
+                <li><a href="#contact" class="btn btn-primary">Start Project</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Hero Section (Value-driven) -->
-    <section id="home" class="hero">
-        <div class="container hero-container">
+    <!-- Hero Section -->
+    <section class="hero section">
+        <div class="container">
             <div class="hero-content">
-                <div class="hero-badge">✨ Web & Software Engineer</div>
-                <h1 class="hero-title">
-                    <span class="greeting">I Build Websites & Digital Solutions</span>
-                    <span class="name">That Help Businesses Grow</span>
-                </h1>
-                <p class="hero-description">
-                    I'm a developer focused on creating modern websites, web applications, and software solutions that improve businesses and user experiences. Let's turn your ideas into high-performance digital products.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary"><i class="fas fa-arrow-down"></i> View My Work</a>
-                    <a href="#contact" class="btn btn-outline-glow"><i class="fas fa-handshake"></i> Let's Work Together</a>
-                </div>
-                <div class="trust-badge-group">
-                    <span class="trust-badge"><i class="fas fa-mobile-alt"></i> Responsive Design</span>
-                    <span class="trust-badge"><i class="fas fa-rocket"></i> Fast Performance</span>
-                    <span class="trust-badge"><i class="fas fa-code-branch"></i> Clean Code</span>
-                    <span class="trust-badge"><i class="fas fa-chart-line"></i> SEO Friendly</span>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="image-wrapper glass-card">
-                    <div class="code-snippet">
-                        <pre><code><span class="code-comment">// Building digital excellence</span>
-<span class="code-keyword">const</span> developer = {
-  mission: <span class="code-string">"Scale businesses through code"</span>,
-  stack: [<span class="code-string">"React"</span>, <span class="code-string">"Node.js"</span>, <span class="code-string">"PHP"</span>, <span class="code-string">"Python"</span>],
-  focus: <span class="code-string">"UX, Performance, Reliability"</span>,
-  deliver: () => <span class="code-string">"Solutions that drive results"</span>
-};
-                        </code></pre>
+                <div class="hero-text">
+                    <h1>Custom Websites Built to Convert</h1>
+                    <p>Get a professional site that attracts customers, builds trust, and actually closes deals. From strategy to launch.</p>
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary">Start a Project</a>
+                        <a href="#work" class="btn btn-secondary">View My Work</a>
                     </div>
-                    <div class="floating-element floating-1"><i class="fab fa-react"></i></div>
-                    <div class="floating-element floating-2"><i class="fab fa-node-js"></i></div>
-                    <div class="floating-element floating-3"><i class="fas fa-database"></i></div>
+                    <div class="hero-features">
+                        <div class="feature">
+                            <span class="feature-label">Launch in Days</span>
+                            <span class="feature-text">Go live faster without cutting corners</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-label">Rankings That Matter</span>
+                            <span class="feature-text">Built for search engines and customers</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-label">Designed to Sell</span>
+                            <span class="feature-text">Every element optimized for conversions</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-label">We Stay Involved</span>
+                            <span class="feature-text">Updates, improvements, and growth support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="device-mockup">
+                        <div class="device-screen" id="heroScreen">
+                            <div class="skeleton skeleton-image" style="position:absolute; inset:0; z-index:2;"></div>
+                            <img src="your-website-preview.png" alt="Recent project preview" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block; opacity:0;">
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <span>Scroll to discover</span>
-            <i class="fas fa-mouse-pointer"></i>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
+    <!-- Trust Section -->
+    <section class="trust-section section">
         <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">// who i am</span>
-                <h2 class="section-title">Crafting Impactful Digital Experiences</h2>
-                <div class="underline"></div>
-            </div>
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="profile-card glass-card">
-                        <div class="profile-image">
-                            <img src="https://ui-avatars.com/api/?background=2563eb&color=fff&bold=true&size=160&name=Joe+Kaltho" alt="Joseph Kaltho" class="profile-photo" loading="lazy">
-                        </div>
-                        <div class="profile-info">
-                            <h3>Joseph James Kaltho</h3>
-                            <p>Full-Stack Engineer & Founder</p>
-                            <div class="profile-links">
-                                <a href="mailto:josephjameskaltho@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                                <a href="https://github.com/joekaltho" target="_blank"><i class="fab fa-github"></i></a>
-                                <a href="https://linkedin.com/in/joseph-james-kaltho-b3aa1436b" target="_blank"><i class="fab fa-linkedin"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-text">
-                    <h3>Transforming complex problems into elegant software.</h3>
-                    <p>I'm Joseph, a passionate full-stack developer with a product mindset. I help businesses, entrepreneurs, and agencies build reliable web applications, e-commerce platforms, and custom digital tools that streamline operations and drive growth.</p>
-                    <p>My approach combines clean architecture, user-first design, and modern tech stacks (MERN, LAMP, Jamstack). I don't just write code — I build solutions that solve real business challenges. Whether you need a sleek landing page or a full-scale SaaS platform, I'll deliver high-quality work that exceeds expectations.</p>
-                    <div class="experience-timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-year">2025 → Present</div>
-                            <div class="timeline-content"><h4>Freelance Full-Stack Developer</h4><p>Delivering custom web solutions, consulting on architecture, and helping startups launch MVPs.</p></div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-year">2026</div>
-                            <div class="timeline-content"><h4>Founder @ KALTRIX Digitals</h4><p>Leading a digital studio focused on web systems, AI integrations, and scalable business tools.</p></div>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary"><i class="fas fa-comment-dots"></i> Let's Discuss Your Project</a>
-                </div>
+            <h2>Why Businesses Choose Me</h2>
+            <div class="trust-grid">
+                <div class="trust-card"><span class="trust-label">Clarity</span><h3>You Know What's Happening</h3><p>Regular updates, transparent timelines, and honest conversations about scope and challenges. No surprises.</p></div>
+                <div class="trust-card"><span class="trust-label">Speed Matters</span><h3>Fast Load Times & Performance</h3><p>Slow sites lose customers. Every project is optimized for speed from day one, improving both UX and your bottom line.</p></div>
+                <div class="trust-card"><span class="trust-label">Built Smart</span><h3>Clean Code That Lasts</h3><p>Modern architecture that scales. Your site stays secure, maintainable, and ready to grow without a complete rewrite later.</p></div>
+                <div class="trust-card"><span class="trust-label">Business Focus</span><h3>Everything Serves Your Goals</h3><p>I'm not here to use the latest trendy framework. Every decision is made with your business objectives in mind.</p></div>
+                <div class="trust-card"><span class="trust-label">Always There</span><h3>Support Beyond Launch</h3><p>Your site goes live, not goodbye. Ongoing updates, security patches, and optimization keep you ahead.</p></div>
+                <div class="trust-card"><span class="trust-label">Proven Track Record</span><h3>Results You Can Count On</h3><p>Multiple successful projects delivering real business impact. Growth, conversions, and efficiency improvements.</p></div>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="services">
+    <section class="services-section section" id="services">
         <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">what i offer</span>
-                <h2 class="section-title">Premium Digital Services</h2>
-                <div class="underline"></div>
-                <p class="section-description">Tailored solutions to accelerate your digital presence.</p>
-            </div>
+            <h2>What I Build</h2>
             <div class="services-grid">
-                <div class="service glass-card"><div class="service-icon"><i class="fas fa-globe"></i></div><h3>Website Development</h3><p>Custom responsive websites that captivate users and convert visitors into customers.</p></div>
-                <div class="service glass-card"><div class="service-icon"><i class="fas fa-shopping-cart"></i></div><h3>E-commerce Solutions</h3><p>Scalable online stores with secure payments, inventory, and admin dashboards.</p></div>
-                <div class="service glass-card"><div class="service-icon"><i class="fas fa-layer-group"></i></div><h3>Web Applications</h3><p>Interactive dashboards, CRMs, portals – robust web apps tailored to your workflow.</p></div>
-                <div class="service glass-card"><div class="service-icon"><i class="fas fa-plug"></i></div><h3>API Integration</h3><p>Seamless third-party integrations (payment gateways, maps, automation tools).</p></div>
-                <div class="service glass-card"><div class="service-icon"><i class="fas fa-briefcase"></i></div><h3>Business Solutions</h3><p>Automate manual tasks, streamline processes, and improve internal efficiency.</p></div>
-                <div class="service glass-card"><div class="service-icon"><i class="fas fa-headset"></i></div><h3>Maintenance & Support</h3><p>Ongoing security, performance optimization, and technical support.</p></div>
+                <div class="service-card"><span class="service-number">01</span><h3>Professional Websites</h3><p>A website that establishes authority and converts visitors into customers. Optimized for search, built for results, and designed to represent your business the right way.</p><a href="#contact" class="service-link">Learn more →</a></div>
+                <div class="service-card"><span class="service-number">02</span><h3>High-Converting Landing Pages</h3><p>Focused pages designed around a single goal: getting conversions. Every element is tested and optimized. Launch, measure, improve.</p><a href="#contact" class="service-link">Learn more →</a></div>
+                <div class="service-card"><span class="service-number">03</span><h3>Custom Web Applications</h3><p>Built exactly to your specifications. From customer portals to internal tools to SaaS applications—whatever your team needs, custom and built right.</p><a href="#contact" class="service-link">Learn more →</a></div>
+                <div class="service-card"><span class="service-number">04</span><h3>Business Automation</h3><p>Eliminate tedious, repetitive work. Automate workflows, sync data between systems, save your team hours every week.</p><a href="#contact" class="service-link">Learn more →</a></div>
+                <div class="service-card"><span class="service-number">05</span><h3>Redesigns & Migrations</h3><p>Your current site needs work? Let's upgrade it. Modern design, improved performance, better conversions. Zero downtime during transition.</p><a href="#contact" class="service-link">Learn more →</a></div>
+                <div class="service-card"><span class="service-number">06</span><h3>Ongoing Support</h3><p>Keep your site secure, fast, and competitive. Regular updates, performance monitoring, and feature improvements as your business grows.</p><a href="#contact" class="service-link">Learn more →</a></div>
             </div>
         </div>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="projects">
+    <section class="section" id="work">
         <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">featured work</span>
-                <h2 class="section-title">Projects That Deliver Results</h2>
-                <div class="underline"></div>
+            <h2>Recent Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card"><div class="project-image"><span class="project-icon">▲</span></div><div class="project-content"><span class="project-badge">Platform</span><h3>E-Commerce Platform Overhaul</h3><p class="project-description">Redesigned checkout and product pages to reduce friction and increase order value.</p><div class="project-challenge"><span class="project-challenge-label">The Problem</span><span class="project-challenge-text">40% of users abandoned carts before completing purchase</span></div><div class="project-tech"><span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">Stripe</span></div><a href="#contact" class="service-link">View Project →</a></div></div>
+                <div class="project-card"><div class="project-image"><span class="project-icon">◆</span></div><div class="project-content"><span class="project-badge">Dashboard</span><h3>Real-Time Analytics Dashboard</h3><p class="project-description">Centralized view of business metrics that previously lived in 5 different tools.</p><div class="project-challenge"><span class="project-challenge-label">The Problem</span><span class="project-challenge-text">Leadership manually compiled reports—15 hours per week lost</span></div><div class="project-tech"><span class="tech-tag">Vue.js</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">WebSockets</span></div><a href="#contact" class="service-link">View Project →</a></div></div>
+                <div class="project-card"><div class="project-image"><span class="project-icon">→</span></div><div class="project-content"><span class="project-badge">Automation</span><h3>Customer Onboarding Automation</h3><p class="project-description">Automated workflows that guide new customers through setup and deliver value faster.</p><div class="project-challenge"><span class="project-challenge-label">The Problem</span><span class="project-challenge-text">20% of new customers churned within first month—too much friction</span></div><div class="project-tech"><span class="tech-tag">Zapier</span><span class="tech-tag">SendGrid</span><span class="tech-tag">JavaScript</span></div><a href="#contact" class="service-link">View Project →</a></div></div>
             </div>
-            <div class="projects-grid" id="featuredProjectsGrid"></div>
-            <div class="view-more"><a href="project.html" class="btn btn-outline-glow"><i class="fas fa-th-large"></i> Browse All Projects</a></div>
         </div>
     </section>
 
     <!-- Process Section -->
-    <section class="process">
+    <section class="process-section section">
         <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">my process</span>
-                <h2 class="section-title">How I Bring Ideas to Life</h2>
-                <div class="underline"></div>
-            </div>
-            <div class="process-steps">
-                <div class="step-card"><div class="step-number">1</div><h3>Discovery</h3><p>Understand your goals, audience, and requirements.</p></div>
-                <div class="step-card"><div class="step-number">2</div><h3>Planning</h3><p>Architecture, wireframes, and tech stack selection.</p></div>
-                <div class="step-card"><div class="step-number">3</div><h3>Building</h3><p>Agile development, regular updates, clean code.</p></div>
-                <div class="step-card"><div class="step-number">4</div><h3>Testing & QA</h3><p>Rigorous testing, performance checks, cross-browser.</p></div>
-                <div class="step-card"><div class="step-number">5</div><h3>Launch & Support</h3><p>Deployment, training, and ongoing maintenance.</p></div>
+            <h2>How We Collaborate</h2>
+            <div class="timeline">
+                <div class="timeline-item"><div class="timeline-number">1</div><h3>Discovery</h3><p>Deep dive into your business, goals, and challenges. Understanding what success looks like for you.</p></div>
+                <div class="timeline-item"><div class="timeline-number">2</div><h3>Strategy</h3><p>A clear plan. Wireframes, requirements, timeline, and scope. You see exactly what's being built before work begins.</p></div>
+                <div class="timeline-item"><div class="timeline-number">3</div><h3>Development</h3><p>Regular updates. I keep you informed of progress, challenges, and milestones. No surprises, just consistent communication.</p></div>
+                <div class="timeline-item"><div class="timeline-number">4</div><h3>Testing & Launch</h3><p>Thorough testing to catch edge cases. Smooth launch with zero downtime and a solid handoff.</p></div>
+                <div class="timeline-item"><div class="timeline-number">5</div><h3>Growth</h3><p>Ongoing support. I monitor performance, handle updates, and optimize based on real usage. Your site gets better over time.</p></div>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">client love</span>
-                <h2 class="section-title">What People Say</h2>
-                <div class="underline"></div>
+<!-- About Section -->
+<section class="about-section section" id="about">
+    <div class="container">
+        <h2>About</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>I'm Joseph, a software developer, entrepreneur, and founder passionate about building technology that solves real-world problems. I enjoy turning ideas into products, improving business processes, and creating systems that make people's work easier.</p>
+                <p>My experience spans web development, automation, business software, and modern digital solutions. Whether it's a high-converting website, a custom business tool, or a scalable platform, I focus on building products that are fast, reliable, and designed around real user needs.</p>
+                <p>As the founder of <span class="highlight">KaltrixOS</span>, I'm working toward a bigger vision: helping African businesses operate more efficiently through technology. KaltrixOS is being built as an all-in-one Business Operating System designed specifically for SMEs across Africa, bringing essential business tools together in one unified platform.</p>
+                <p>Beyond coding, I'm constantly learning, experimenting, and pushing myself to build better products. I believe great software isn't measured by complexity—it's measured by the value it creates. Every feature should solve a problem, every design decision should have a purpose, and every product should help people move forward.</p>
             </div>
-            <div class="testimonial-grid">
-                <div class="testimonial-card"><div class="testimonial-text">“Joseph built an outstanding e-commerce platform for my brand. The attention to detail and performance is incredible — sales increased by 40% within 3 months!”</div><div class="client-info"><div class="client-avatar">KJJ</div><div><strong>Kabati Joy James</strong><br>Fashion Retailer</div></div></div>
-                <div class="testimonial-card"><div class="testimonial-text">“He delivered our school admission portal ahead of schedule and provided excellent support. Very professional and skilled developer.”</div><div class="client-info"><div class="client-avatar">MR</div><div><strong>Michael Raphael</strong><br>School Director</div></div></div>
-                <div class="testimonial-card"><div class="testimonial-text">“Working with Joseph was seamless. He understood our complex requirements and built a custom web app that automates our workflows. Highly recommend!”</div><div class="client-info"><div class="client-avatar">DM</div><div><strong>David Maurice</strong><br>Startup Founder</div></div></div>
+            <div class="about-visual">
+                <img src="joe about pic.jpeg" alt="Joe, software developer and founder of KaltrixOS" class="about-image" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x400/1e293b/ffffff?text=Photo+Not+Found';">
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section section" id="faq">
+        <div class="container">
+            <h2>Questions?</h2>
+            <div class="faq-container">
+                <div class="faq-item"><div class="faq-header"><h3 class="faq-title">How long does a project typically take?</h3><div class="faq-toggle">+</div></div><div class="faq-body"><div class="faq-content"><p>It depends on what you're building. A landing page: 2-3 days. A full business website: 1-2 weeks. A custom web application: 2+ weeks depending on features. During our initial consultation, I'll give you an accurate timeline based on your specific project scope.</p></div></div></div>
+                <div class="faq-item"><div class="faq-header"><h3 class="faq-title">What if I need to modify the site after launch?</h3><div class="faq-toggle">+</div></div><div class="faq-body"><div class="faq-content"><p>Easy. I include ongoing support with every project. Bug fixes, minor updates, and optimizations are covered. Major new features are priced separately, but we can discuss a retainer arrangement if you want regular development work.</p></div></div></div>
+                <div class="faq-item"><div class="faq-header"><h3 class="faq-title">Do you work with existing websites or just new builds?</h3><div class="faq-toggle">+</div></div><div class="faq-body"><div class="faq-content"><p>Both. Whether you want a complete redesign, targeted improvements, or a full migration to new technology, I can help. I'll audit what's working, identify pain points, and recommend improvements aligned with your business goals.</p></div></div></div>
+                <div class="faq-item"><div class="faq-header"><h3 class="faq-title">What industries do you work with?</h3><div class="faq-toggle">+</div></div><div class="faq-body"><div class="faq-content"><p>All of them. E-commerce, SaaS, professional services, agencies, nonprofits, startups, established companies—if you need quality software that drives results, we're a good fit. The fundamentals of good design and code apply everywhere.</p></div></div></div>
+                <div class="faq-item"><div class="faq-header"><h3 class="faq-title">What's your pricing?</h3><div class="faq-toggle">+</div></div><div class="faq-body"><div class="faq-content"><p>Custom projects get custom quotes. I price based on scope, complexity, and the work involved—not some arbitrary tier. Rather than guessing, let's talk about what you need and I'll give you a real number.</p></div></div></div>
+                <div class="faq-item"><div class="faq-header"><h3 class="faq-title">What technologies do you use?</h3><div class="faq-toggle">+</div></div><div class="faq-body"><div class="faq-content"><p>React, HTML5, CSS3, JavaScript, Next & Node.js, PHP & MySQL, Supabase, and modern web standards. I choose tools based on what's best for your project, not what's trendy. Everything is built for performance, maintainability, and scale.</p></div></div></div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <!-- CTA Section -->
+    <section class="cta-section section" id="contact">
         <div class="container">
-            <div class="section-header">
-                <span class="section-subtitle">start a conversation</span>
-                <h2 class="section-title">Have a project idea? Let's build something great.</h2>
-                <div class="underline"></div>
-                <p class="section-description">Ready to turn your vision into reality? Reach out — I respond within 24 hours.</p>
-            </div>
-            <div class="contact-container">
-                <div class="contact-info glass-card">
-                    <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><a href="mailto:josephjameskaltho@gmail.com">josephjameskaltho@gmail.com</a></div></div>
-                    <div class="contact-item"><div class="contact-icon"><i class="fas fa-phone-alt"></i></div><div><h4>Phone / WhatsApp</h4><a href="tel:+2348169598230">+234 816 959 8230</a></div></div>
-                    <div class="contact-item"><div class="contact-icon"><i class="fab fa-whatsapp"></i></div><div><h4>WhatsApp</h4><a href="https://wa.me/2348169598230" target="_blank">Chat on WhatsApp →</a></div></div>
-                    <div class="contact-item"><div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Location</h4><p>Gombe, Nigeria (Remote / Worldwide)</p></div></div>
-                    <div class="social-links"><a href="https://github.com/joekaltho" class="social-link"><i class="fab fa-github"></i></a><a href="https://linkedin.com/in/joseph-james-kaltho-b3aa1436b" class="social-link"><i class="fab fa-linkedin"></i></a><a href="#" class="social-link"><i class="fab fa-twitter"></i></a></div>
-                </div>
-                <div class="contact-form glass-card">
-                    <form id="contactForm">
-                        <div class="form-group"><input type="text" id="name" placeholder=" " required><label>Full name</label></div>
-                        <div class="form-group"><input type="email" id="email" placeholder=" " required><label>Email address</label></div>
-                        <div class="form-group"><input type="text" id="subject" placeholder=" " required><label>Subject</label></div>
-                        <div class="form-group"><textarea id="message" rows="5" placeholder=" " required></textarea><label>Tell me about your project</label></div>
-                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
-                        <div id="formMessage" class="form-message"></div>
-                    </form>
-                </div>
+            <h2>Let's Build Something</h2>
+            <p>Whether it's a new website, a web app, automation for your team, or redesigning what you already have—let's talk about what you're trying to accomplish.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/+2348158348842?text=Hi%20I%27m%20interested%20in%20discussing%20a%20project" class="btn btn-white" target="_blank">Message on WhatsApp</a>
+                <a href="mailto:josephjameskaltho@gmail.com" class="btn btn-primary">Send an Email</a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer>
         <div class="container">
-            <div class="footer-content"><div class="footer-logo"><a href="#home" class="logo"><span class="logo-text">JOE</span><span class="logo-subtext">.KALTHO</span></a><p>Engineering digital excellence.</p></div>
-            <div class="footer-links"><h4>Navigate</h4><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div>
-            <div class="footer-links"><h4>Stack</h4><ul><li>MERN / LAMP</li><li>React / Next.js</li><li>Node.js / PHP</li><li>Python / Flask</li></ul></div>
-            <div class="footer-newsletter"><h4>Insights</h4><p>Get tech insights & project updates.</p><form id="newsletterForm"><input type="email" placeholder="you@example.com" required><button type="submit"><i class="fas fa-arrow-right"></i></button></form></div></div>
-            <div class="footer-bottom"><p>© <span id="currentYear"></span> Joseph James Kaltho — Code with purpose.</p><p>Designed with <i class="fas fa-heart"></i> by JoeKaltho</p></div>
+            <div class="footer-content">
+                <div class="footer-section"><h4>Navigation</h4><a href="#services" class="footer-link">Services</a><a href="#work" class="footer-link">Portfolio</a><a href="#about" class="footer-link">About</a><a href="#faq" class="footer-link">FAQ</a></div>
+                <div class="footer-section"><h4>Services</h4><a href="#contact" class="footer-link">Business Websites</a><a href="#contact" class="footer-link">Web Applications</a><a href="#contact" class="footer-link">Automation</a><a href="#contact" class="footer-link">Redesigns</a></div>
+                <div class="footer-section"><h4>Contact</h4><a href="https://wa.me/+2348158348842" class="footer-link">WhatsApp</a><a href="mailto:josephjameskaltho@gmail.com" class="footer-link">Email</a><a href="https://wa.me/+2348158348842" class="footer-link" target="_blank">Schedule a Call</a></div>
+                <div class="footer-section"><h4>More</h4><a href="#" class="footer-link">KaltrixOS (coming soon..) </a><a href="#" class="footer-link">Blog</a></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2025 Joe Kaltho. Building the Future one line of code at a time.</p></div>
         </div>
     </footer>
-
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/2348158348842" class="whatsapp-float" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-
-    <!-- Modal -->
-    <div class="modal" id="projectModal"><div class="modal-content"><button class="modal-close"><i class="fas fa-times"></i></button><div class="modal-body" id="modalBody"></div></div></div>
-    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
-
-    <!-- External JavaScript -->
-    <script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // --- Helper: remove skeleton and show image ---
+    function handleImageLoad(img, skeletonContainer) {
+        if (img.dataset.loaded === 'true') return;
+        img.style.opacity = '1';
+        img.dataset.loaded = 'true';
+        const skeleton = skeletonContainer.querySelector('.skeleton');
+        if (skeleton) skeleton.remove();
+    }
+    
+    // --- Hero image loading ---
+    const heroImg = document.querySelector('#heroScreen img');
+    const heroScreen = document.querySelector('#heroScreen');
+    if (heroImg && heroScreen) {
+        if (heroImg.complete && heroImg.naturalWidth > 0) {
+            handleImageLoad(heroImg, heroScreen);
+        } else {
+            heroImg.addEventListener('load', () => handleImageLoad(heroImg, heroScreen));
+            heroImg.addEventListener('error', () => {
+                heroScreen.querySelector('.skeleton')?.remove();
+                heroImg.style.opacity = '1';
+                heroImg.src = 'https://placehold.co/800x500/1e293b/ffffff?text=Preview+Unavailable';
+            });
+        }
+    }
+    
+    // --- About image loading (fixed - single version) ---
+    const aboutImg = document.querySelector('.about-visual img');
+    const aboutVisual = document.querySelector('.about-visual');
+    if (aboutImg && aboutVisual) {
+        const skeletonAbout = aboutVisual.querySelector('.skeleton');
+        
+        function showAboutImage() {
+            aboutImg.style.display = 'block';
+            aboutImg.style.opacity = '1';
+            if (skeletonAbout) skeletonAbout.remove();
+        }
+        
+        // Check if already loaded
+        if (aboutImg.complete && aboutImg.naturalWidth > 0) {
+            showAboutImage();
+        } else {
+            aboutImg.addEventListener('load', showAboutImage);
+            aboutImg.addEventListener('error', () => {
+                if (skeletonAbout) skeletonAbout.remove();
+                aboutVisual.innerHTML = '<div style="background:#f1f5f9; border-radius:20px; width:100%; max-width:400px; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; color:#94a3b8;">📷 Image not found</div>';
+            });
+        }
+    }
+    
+    // --- Mobile menu toggle ---
+    const mobileBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    if (mobileBtn && navLinks) {
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                if (mobileBtn) mobileBtn.textContent = '☰';
+            });
+        });
+    }
+    
+    // --- GSAP Animations ---
+    gsap.set([".hero-text h1", ".hero-text > p", ".hero-cta", ".hero-visual", ".feature", ".project-card", ".service-card", ".trust-card", ".timeline-item", ".about-text", ".about-visual", ".faq-item", ".cta-section"], { opacity: 0 });
+    
+    const heroTimeline = gsap.timeline();
+    heroTimeline.to(".hero-text h1", { duration: 0.8, opacity: 1, y: 0, ease: "power2.out" }, 0)
+        .to(".hero-text > p", { duration: 0.8, opacity: 1, y: 0, ease: "power2.out" }, 0.1)
+        .to(".hero-cta", { duration: 0.8, opacity: 1, y: 0, ease: "power2.out" }, 0.2)
+        .to(".feature", { duration: 0.6, opacity: 1, y: 0, stagger: 0.1, ease: "power2.out" }, 0.3)
+        .to(".hero-visual", { duration: 1, opacity: 1, scale: 1, ease: "power2.out" }, 0.1);
+    
+    ScrollTrigger.create({ trigger: ".services-section", onEnter: () => gsap.to(".service-card", { duration: 0.8, opacity: 1, y: 0, stagger: 0.1, ease: "power2.out" }), once: true });
+    ScrollTrigger.create({ trigger: ".trust-section", onEnter: () => gsap.to(".trust-card", { duration: 0.8, opacity: 1, y: 0, stagger: 0.08, ease: "power2.out" }), once: true });
+    ScrollTrigger.create({ trigger: ".projects-grid", onEnter: () => gsap.to(".project-card", { duration: 0.8, opacity: 1, y: 0, stagger: 0.12, ease: "power2.out" }), once: true });
+    ScrollTrigger.create({ trigger: ".process-section", onEnter: () => gsap.to(".timeline-item", { duration: 0.8, opacity: 1, y: 0, stagger: 0.1, ease: "power2.out" }), once: true });
+    ScrollTrigger.create({ trigger: ".about-section", onEnter: () => { gsap.to(".about-text", { duration: 0.8, opacity: 1, x: 0, ease: "power2.out" }); gsap.to(".about-visual", { duration: 0.8, opacity: 1, x: 0, ease: "power2.out" }); }, once: true });
+    ScrollTrigger.create({ trigger: ".faq-section", onEnter: () => gsap.to(".faq-item", { duration: 0.6, opacity: 1, y: 0, stagger: 0.08, ease: "power2.out" }), once: true });
+    ScrollTrigger.create({ trigger: ".cta-section", onEnter: () => gsap.to(".cta-section", { duration: 0.8, opacity: 1, y: 0, ease: "power2.out" }), once: true });
+    
+    // Smooth scroll with offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const href = this.getAttribute('href');
+            if (href && href !== '#') {
+                e.preventDefault();
+                const element = document.querySelector(href);
+                if (element) {
+                    gsap.to(window, { duration: 0.8, scrollTo: { y: element, offsetY: 80 }, ease: "power2.inOut" });
+                }
+            }
+        });
+    });
+    
+    // FAQ accordion
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+        const header = item.querySelector('.faq-header');
+        header.addEventListener('click', () => {
+            faqItems.forEach(otherItem => {
+                if (otherItem !== item && otherItem.classList.contains('active')) otherItem.classList.remove('active');
+            });
+            item.classList.toggle('active');
+        });
+    });
+    
+    // Hover animations
+    document.querySelectorAll('.service-card, .project-card, .trust-card').forEach(card => {
+        card.addEventListener('mouseenter', function() { gsap.to(this, { duration: 0.3, y: -8, ease: "power2.out" }); });
+        card.addEventListener('mouseleave', function() { gsap.to(this, { duration: 0.3, y: 0, ease: "power2.out" }); });
+    });
+</script>
 </body>
 </html>
